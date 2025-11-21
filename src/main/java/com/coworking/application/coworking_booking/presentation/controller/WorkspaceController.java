@@ -7,7 +7,6 @@ import com.coworking.application.coworking_booking.persistence.entity.SpaceEntit
 import com.coworking.application.coworking_booking.persistence.repository.spring.SpaceJpaRepository;
 import com.coworking.application.coworking_booking.presentation.dto.workspace.WorkspaceResponseDTO;
 import org.springframework.http.*;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,7 +26,6 @@ public class WorkspaceController {
     this.spaceRepo = r;
   }
 
-  @PreAuthorize("hasAnyRole('ADMIN','USER')")
   @GetMapping
   @Operation(summary = "Listar espacios (filtro opcional)", description = "Lista espacios activos o filtrados")
   @ApiResponses({
@@ -74,7 +72,6 @@ public class WorkspaceController {
     }
   }
 
-  @PreAuthorize("hasAnyRole('ADMIN','USER')")
   @GetMapping("/{id}")
   @Operation(summary = "Detalle de espacio", description = "Devuelve un espacio por ID")
   @ApiResponses({

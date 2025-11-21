@@ -57,8 +57,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authToken);
 
             } catch (Exception ignored) {
-                // Si el token es inválido o expiró, no se lanza excepción
-                SecurityContextHolder.clearContext();
+                // Si el token es inválido o expiró, simplemente no autenticamos
+                // pero NO limpiamos el contexto para permitir rutas públicas
             }
         }
 
